@@ -13,6 +13,24 @@
 **Куратор:** 
 Поспелов Артем.
 
+## Чекпойнт 4. Скоринг на FastAPI
+
+[Запуск, примеры запросов и тесты](checkpoint_4/README.md) · [EDA](checkpoint_2/EDA.ipynb) · [ML](checkpoint_3/ML.ipynb)
+
+Сервис оценивает риск дефолта для одной заявки Home Credit, сохраняет результат в PostgreSQL и показывает статистику вызовов. В комплект входят обученная модель и примеры запросов.
+
+Из корня проекта при первом запуске с Docker Compose и Python 3.10+ выполните
+
+```bash
+cd checkpoint_4
+python scripts/init_env.py
+docker compose up -d --build --wait --wait-timeout 120
+python scripts/smoke.py
+curl -fsS http://127.0.0.1:8000/info
+```
+
+[Swagger UI](http://127.0.0.1:8000/docs) доступен после запуска. Проверочный скрипт создаёт одну запись и выводит её UUID. При повторном запуске используйте существующий `.env`.
+
 ## План работы
 
 | Этап | Дедлайн / период | Что планируем сделать |
